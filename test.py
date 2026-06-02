@@ -42,6 +42,7 @@ while True:
                     print(f"{car['id']:<5}   |{car['type']:<15}   |{car['owner']}")
         case "3":
             print("Bạn đã chọn Tìm kiếm xe theo mã (id)")
+            is_found = False
             id = input("Nhập mã (id) của xe cần tìm: ").strip()
             if id == "":
                 print("Mã (id) không được để trống. Vui lòng nhập lại.")
@@ -50,11 +51,13 @@ while True:
                 for car in list:
                     if str(car['id']) == id:
                         print(car)
+                        is_found = True
                         break
-                    else:
-                        print(f"Không tìm thấy xe có ID [{id}]. Vui lòng kiểm tra lại.")
+                if not is_found:
+                    print(f"Không tìm thấy xe có ID [{id}]. Vui lòng kiểm tra lại.")
         case "4":
             print("Bạn đã chọn Xóa xe khỏi bãi (khi xe ra)")
+            is_found = False
             id = input("Nhập mã (id) của xe cần xóa: ").strip()
             if id == "":
                 print("Mã (id) không được để trống. Vui lòng nhập lại.")
@@ -64,8 +67,9 @@ while True:
                     if str(car['id']) == id:
                         list.remove(car)
                         print(f"Đã xóa xe ID [{id}] thành công!")
+                        is_found = True
                         break
-                else:
+                if not is_found:
                     print(f"Không tìm thấy xe để xóa!")
         case "5":
             print("Bạn đã chọn Thoát chương trình")
